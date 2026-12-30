@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.B. Jai Akassh — Computer Science Engineer &amp; Community Builder</title>
+<meta name="description" content="Personal portfolio of S.B. Jai Akassh — Computer Science Engineer, AI & Automation, Full-Stack Development, and Community Builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="infinity-loader.css">
+</head>
+<body>
+
+<!-- Minimal InfinityLoop loading screen matched to portfolio palette -->
+<div id="infinity-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+  <svg class="infinity-loop" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="infinityGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38d9c0"/>
+        <stop offset="52%" stop-color="#f3f1ec"/>
+        <stop offset="100%" stop-color="#eab377"/>
+      </linearGradient>
+    </defs>
+    <!-- Continuous figure-eight / infinity path -->
+    <path class="infinity-track" d="M30 14 C16 14 10 22 10 30 C10 38 16 46 30 46 C44 46 52 34 60 30 C68 26 76 14 90 14 C104 14 110 22 110 30 C110 38 104 46 90 46 C76 46 68 34 60 30 C52 26 44 14 30 14 Z"/>
+    <path class="infinity-dash" d="M30 14 C16 14 10 22 10 30 C10 38 16 46 30 46 C44 46 52 34 60 30 C68 26 76 14 90 14 C104 14 110 22 110 30 C110 38 104 46 90 46 C76 46 68 34 60 30 C52 26 44 14 30 14 Z"/>
+  </svg>
+  <span class="infinity-label">S.B. JAI AKASSH</span>
+</div>
+
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+<div class="twinkle-layer" id="twinkle-layer" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<div class="preload-track" id="preload-track" aria-hidden="true">
+  <div class="preload-fill" id="preload-fill"></div>
+</div>
+
+<!-- ========================================================================
+     NAVIGATION — Floating glass pill
+     ======================================================================== -->
+<header>
+  <nav class="site-nav" id="site-nav" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="S.B. Jai Akassh — Home">
+      <span class="brand-mark">JA</span>
+      <span>Jai Akassh</span>
+    </a>
+
+    <div class="nav-center">
+      <a class="nav-link" href="#story">Story</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#achievements">Achievements</a>
+      <a class="nav-link" href="#leadership">Leadership</a>
+      <a class="nav-link" href="#gallery">Gallery</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-clock" title="Local time in Tiruvannamalai, India">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="nav-time">IST --:--</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle light / dark mode">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a class="nav-cta" href="#contact">Connect</a>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#story">My Story <span>01</span></a>
+    <a href="#projects">Selected Projects <span>02</span></a>
+    <a href="#achievements">Achievements <span>03</span></a>
+    <a href="#leadership">AWS Leadership <span>04</span></a>
+    <a href="#experience">Cybernaut Internship <span>05</span></a>
+    <a href="#person">Beyond Technology <span>06</span></a>
+    <a href="#skills">Technical Toolkit <span>07</span></a>
+    <a href="#gallery">Photo Gallery <span>08</span></a>
+    <a href="#contact">Contact <span>09</span></a>
+  </div>
+</header>
+
+<!-- ========================================================================
+     PRESERVED 96-FRAME CINEMATIC SCROLL HERO
+     ======================================================================== -->
+<section class="scroll-stage" id="top" aria-label="Introduction">
+  <div class="hero-sticky">
+    <canvas id="frame-canvas" aria-label="Scroll-driven portrait sequence of S.B. Jai Akassh"></canvas>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="hero-rail" aria-hidden="true">
+      <span class="rail-dot active" id="rail-0"></span>
+      <span class="rail-dot" id="rail-1"></span>
+      <span class="rail-dot" id="rail-2"></span>
+    </div>
+
+    <!-- Beat 01 -->
+    <div class="hero-beat hero-beat-one" id="beat-0" style="opacity:1; transform:translateY(0);">
+      <div class="hero-beat-inner">
+        <div class="hero-eyebrow">Computer Science Engineer &middot; AI &amp; Automation &middot; Full-Stack Development &middot; Community Builder</div>
+        <h1 class="hero-title">S.B. JAI AKASSH</h1>
+        <p class="hero-sub">
+          Passionate about exploring technology, building practical solutions, experimenting with ideas, and taking initiative—beyond what fits on a resume.
+        </p>
+        <div class="hero-meta-row">
+          <span class="hero-meta-chip"><strong>&#8377;1,20,000</strong> First Prize &middot; ITEF PDCE 2025</span>
+          <span class="hero-meta-chip">First AWS Cloud Club Captain &middot; SKPEC</span>
+          <span class="hero-meta-chip">Tiruvannamalai, IN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 02 -->
+    <div class="hero-beat hero-beat-two" id="beat-1">
+      <div class="hero-beat-inner">
+        <div class="beat-two-copy">
+          <div class="hero-eyebrow">My Journey</div>
+          <h2>From experimenting with ideas to <span class="serif">building</span> working solutions.</h2>
+        </div>
+        <div class="beat-pillars">
+          <span><b>01</b> AI &amp; Automation</span>
+          <span><b>02</b> Full-Stack Applications</span>
+          <span><b>03</b> Community &amp; Teams</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 03 (split low so chin & eyes stay unobstructed) -->
+    <div class="hero-beat hero-beat-three" id="beat-2">
+      <div class="hero-beat-inner">
+        <div class="beat-three-copy">
+          <div class="hero-eyebrow">Personal Portfolio</div>
+          <h2>Authentic work. Real <span class="serif">experiences.</span></h2>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">
+            Selected Projects
+            <svg class="arrow-d" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="assets/SB-Jai-Akassh-Resume.pdf" download="S.B-Jai-Akassh-Resume.pdf">
+            Download Resume
+            <svg class="arrow-d" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#story">
+            Read My Story
+            <svg class="arrow-r" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-hud-bottom">
+      <div class="scroll-cue" id="scroll-cue">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span>Scroll to explore</span>
+      </div>
+      <div class="frame-hud" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 16 16">
+          <circle class="track" cx="8" cy="8" r="6"></circle>
+          <circle class="fill" id="frame-ring" cx="8" cy="8" r="6"></circle>
+        </svg>
+        <span id="frame-counter">SEQ 001 / 096</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFIED HIGHLIGHTS MARQUEE -->
+<div class="ticker-band" aria-label="Highlights">
+  <div class="ticker-track">
+    <span class="ticker-item"><strong>ITEF PDCE 2025 First Prize</strong> &middot; &#8377;1,20,000 <span class="sep"></span></span>
+    <span class="ticker-item">First AWS Cloud Club Captain &middot; SKPEC <span class="sep"></span></span>
+    <span class="ticker-item">Team Lead &middot; Cybernaut Tech Trio <span class="sep"></span></span>
+    <span class="ticker-item">AI &amp; Automation &middot; Full-Stack Development <span class="sep"></span></span>
+    <span class="ticker-item" aria-hidden="true"><strong>ITEF PDCE 2025 First Prize</strong> &middot; &#8377;1,20,000 <span class="sep"></span></span>
+    <span class="ticker-item" aria-hidden="true">First AWS Cloud Club Captain &middot; SKPEC <span class="sep"></span></span>
+    <span class="ticker-item" aria-hidden="true">Team Lead &middot; Cybernaut Tech Trio <span class="sep"></span></span>
+    <span class="ticker-item" aria-hidden="true">AI &amp; Automation &middot; Full-Stack Development <span class="sep"></span></span>
+  </div>
+</div>
+
+<main>
+  <!-- ======================================================================
+       01 — MY INTRODUCTION / STORY
+       ====================================================================== -->
+  <section class="section" id="story">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="section-kicker">01 &mdash; Introduction</span>
+        <h2 class="section-title">Beyond an online <span class="serif">resume</span>.</h2>
+        <p class="section-desc">I’m S.B. Jai Akassh—a developer who enjoys exploring unfamiliar technologies, building practical solutions, leading communities, and learning by doing.</p>
+      </div>
+
+      <div class="story-grid">
+        <aside class="story-aside reveal">
+          <div id="story-portrait-slot"></div>
+          <p class="story-lead">
+            From experimenting with code to leading teams and student communities, I care about turning <span class="serif">curiosity</span> into something real.
+          </p>
+          <div class="story-identity">
+            <strong>S.B. Jai Akassh</strong><br>
+            Computer Science Engineer<br>
+            AI &amp; Automation &middot; Full-Stack &middot; Community Builder<br>
+            SKP Engineering College &middot; Tiruvannamalai, IN
+          </div>
+        </aside>
+
+        <div class="story-timeline reveal" id="story-timeline"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       02 — PROJECTS: MY WORK SPEAKS (Curated, expandable, not a catalog)
+       ====================================================================== -->
+  <section class="section section-alt" id="projects">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="section-kicker">02 &mdash; Projects</span>
+        <h2 class="section-title">My work <span class="serif">speaks</span>.</h2>
+        <p class="section-desc">From experimenting with machine learning to developing full-stack applications, I’ve worked on multiple projects that have helped me turn ideas into working solutions.</p>
+      </div>
+
+      <div class="projects-grid reveal" id="featured-projects-grid"></div>
+
+      <div class="more-projects-bar reveal">
+        <span style="font-size:0.9rem; color:var(--ink-2);">
+          Also built across IoT, security, community web apps, and internship work—expand to view more deployed demos.
+        </span>
+        <button class="btn btn-ghost btn-sm" id="toggle-more-projects" type="button" aria-expanded="false" aria-controls="more-projects-grid">
+          View more projects (2) +
+        </button>
+      </div>
+
+      <div class="more-projects-grid" id="more-projects-grid" hidden></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       03 — ACHIEVEMENTS & RECOGNITION (STRICT: 1 single photo for ITEF, NO certificates)
+       ====================================================================== -->
+  <section class="section" id="achievements">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="section-kicker warm">03 &mdash; Achievements &amp; Recognition</span>
+        <h2 class="section-title">Moments worth <span class="serif">remembering</span>.</h2>
+        <p class="section-desc">Significant recognition presented cleanly through real photographs—not cluttered lists or certificate walls.</p>
+      </div>
+
+      <article class="itef-spotlight reveal">
+        <div class="itef-header" style="margin-bottom:1.5rem; padding-bottom:1.4rem;">
+          <div>
+            <span class="chip warm">Main Highlight</span>
+            <h3 class="itef-title">ITEF PDCE International Conference &ndash; 2025</h3>
+            <p style="color:var(--ink-2); font-size:0.9rem; margin-top:0.5rem;">
+              Chennai Trade Centre &middot; 12–13 September 2025 &middot; Inaugurated by the Tamil Nadu Chief Minister &amp; Deputy Chief Minister
+            </p>
+          </div>
+          <div class="itef-prize-box">
+            <div class="label">First Prize</div>
+            <div class="amount">&#8377;1,20,000</div>
+          </div>
+        </div>
+
+        <div id="itef-single-photo"></div>
+      </article>
+
+      <div class="extra-rec-wrap reveal" style="margin-top:2.25rem;">
+        <div class="ach-slideshow" id="ach-slideshow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       04 — LEADERSHIP & COMMUNITY BUILDING (AWS)
+       ====================================================================== -->
+  <section class="section section-alt" id="leadership">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="section-kicker">04 &mdash; Leadership &amp; Community Building</span>
+        <h2 class="section-title">Taking <span class="serif">initiative</span> beyond code.</h2>
+        <p class="section-desc">Building an AWS student community at SKP Engineering College from scratch—through ownership, teamwork, and shared learning.</p>
+      </div>
+
+      <div class="aws-feature reveal">
+        <div class="aws-role-card">
+          <span class="chip accent">First at SKPEC</span>
+          <h3>AWS Cloud Club Captain &mdash; SKPEC</h3>
+          <div class="aws-period">NOVEMBER 2025 &ndash; NOVEMBER 2026</div>
+          <ul class="aws-list">
+            <li>First AWS Cloud Club Captain at SKP Engineering College.</li>
+            <li>Conducted 6 events by organizing sponsorships—without collecting a single rupee from participants across all events.</li>
+            <li>Provided a welcome kit, refreshments, food, and participation certificates to every participant.</li>
+            <li>Coordinated AWS Student Community Day – Tiruvannamalai 2026 and served as a speaker.</li>
+          </ul>
+          <a class="btn btn-primary btn-sm" href="https://aws-scd-skpec-lyrlssn5q-jaiakasshs-projects.vercel.app/" target="_blank" rel="noopener noreferrer">
+            AWS SCD – SKPEC Website &#8599;
+          </a>
+        </div>
+
+        <div class="aws-timeline" id="aws-timeline"></div>
+      </div>
+
+      <div class="ach-slideshow teal reveal" id="aws-slideshow" style="margin-bottom:2.25rem;"></div>
+
+      <article class="ace-spotlight reveal">
+        <div class="ace-copy">
+          <span class="chip accent">Department Leadership</span>
+          <h3>President &mdash; ACE'26</h3>
+          <p>
+            Served as President for <strong>ACE'26</strong>, the department-level inauguration event at SKP Engineering College—coordinating with faculty, student organizers, and distinguished guests.
+          </p>
+        </div>
+        <div id="ace26-photo"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       05 — INTERNSHIP & TEAM LEADERSHIP: CYBERNAUT TECH TRIO
+       ====================================================================== -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="section-kicker warm">05 &mdash; Internship &amp; Team Leadership</span>
+        <h2 class="section-title">Leading execution as a <span class="serif">team</span>.</h2>
+        <p class="section-desc">Technical contribution, teamwork, coordination, and ownership during my three-month project internship.</p>
+      </div>
+
+      <div class="intern-card reveal">
+        <div class="intern-head">
+          <span class="chip warm">3-Month Project Internship</span>
+          <h3>Cybernaut Tech Trio</h3>
+          <div class="intern-role">TEAM LEAD</div>
+          <p style="color:var(--ink-2); font-size:0.95rem; line-height:1.7;">
+            Taking on the Team Lead role meant balancing active software development with guiding the team—coordinating responsibilities, keeping momentum steady, and building real projects together.
+          </p>
+          <ul class="aws-list" style="margin-bottom:0;">
+            <li>Led a team during project development.</li>
+            <li>Coordinated team members and development activities.</li>
+            <li>Participated in practical software development.</li>
+          </ul>
+        </div>
+
+        <div class="intern-builds" id="intern-builds"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       06 — BEYOND TECHNOLOGY: THE PERSON BEHIND THE CODE
+       ====================================================================== -->
+  <section class="section section-alt" id="person">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="section-kicker">06 &mdash; Beyond Technology</span>
+        <h2 class="section-title">The person <span class="serif">behind</span> the code.</h2>
+        <p class="section-desc">I enjoy experimenting with new ideas, learning by doing, and taking on challenges outside my comfort zone.</p>
+      </div>
+
+      <div class="person-layout reveal">
+        <div>
+          <p style="font-family:var(--font-display); font-size:clamp(1.25rem, 2vw, 1.58rem); line-height:1.35; letter-spacing:-0.02em; margin-bottom:1.1rem;">
+            Code is a big part of what I do—but curiosity, initiative, and working with people are what drive me forward.
+          </p>
+          <p style="color:var(--ink-2); font-size:0.96rem; line-height:1.72;">
+            Whether it’s picking up an unfamiliar framework, thinking through an entrepreneurial idea, speaking on stage, or exploring AI agents and automation, I grow most when I stay curious and build consistently.
+          </p>
+        </div>
+
+        <div class="explore-panel">
+          <div class="subsection-label" style="margin-bottom:0.9rem;">
+            <span class="accent">What Keeps Me Curious</span>
+            <span>Select a topic</span>
+          </div>
+          <div class="explore-pills" id="interest-pills" role="tablist" aria-label="Personal interests"></div>
+          <div class="explore-content" id="interest-content" role="tabpanel"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       07 — MY TECHNICAL TOOLKIT (Honest, zero fake %)
+       ====================================================================== -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="section-kicker">07 &mdash; Technical Toolkit</span>
+        <h2 class="section-title">Tools I work <span class="serif">with</span>.</h2>
+        <p class="section-desc">Clean, honest categories—using “familiar with” where appropriate instead of arbitrary percentages or ratings.</p>
+      </div>
+
+      <div class="skills-grid reveal" id="skills-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       08 — PHOTO GALLERY: MOMENTS THAT DEFINE MY JOURNEY (Selective 6)
+       ====================================================================== -->
+  <section class="section section-alt" id="gallery">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="section-kicker">08 &mdash; Photo Gallery</span>
+        <h2 class="section-title">Moments that <span class="serif">define</span> the journey.</h2>
+        <p class="section-desc">A selective editorial gallery—every photograph earns its place. Click any frame to inspect full-screen.</p>
+      </div>
+
+      <div class="ach-slideshow reveal" id="gallery-slideshow"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       09 — CONTACT
+       ====================================================================== -->
+  <section class="contact-section" id="contact">
+    <div class="contact-card reveal">
+      <span class="section-kicker">09 &mdash; Contact</span>
+      <h2 class="contact-heading">Always open to a good <span class="serif">conversation.</span></h2>
+      <p class="contact-copy">
+        If you’d like to connect, collaborate, or talk through an idea, feel free to reach out. I’m open to:
+      </p>
+      <div class="contact-tracks">
+        <span class="chip">Software Development Opportunities</span>
+        <span class="chip">Professional Collaborations</span>
+        <span class="chip">Technical Projects</span>
+        <span class="chip">Startup &amp; Entrepreneurial Discussions</span>
+        <span class="chip">Meaningful Networking</span>
+      </div>
+
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:sbjaiakassh05@gmail.com?subject=Hello%20Jai%20%E2%80%94%20From%20Your%20Portfolio">
+          Email Me
+          <svg class="arrow-r" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>
+        </a>
+        <a class="btn btn-warm" href="assets/SB-Jai-Akassh-Resume.pdf" download="S.B-Jai-Akassh-Resume.pdf">
+          Download Resume
+          <svg class="arrow-d" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/jaiakassh-s-b-a4aab72ab" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+        <a class="btn btn-ghost" href="https://github.com/JAIAKASSH" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </div>
+
+      <div>
+        <button class="email-chip" id="copy-email" type="button" aria-label="Copy email address sbjaiakassh05@gmail.com">
+          <span>sbjaiakassh05@gmail.com</span>
+          <span class="copy-badge" id="copy-badge">Copy</span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 S.B. Jai Akassh &middot; Tiruvannamalai, Tamil Nadu</span>
+      <div class="footer-links" id="footer-links">
+        <button type="button" id="back-top">Back to top &#8593;</button>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<!-- ========================================================================
+     PROJECT DETAIL SLIDE-OVER DRAWER
+     ======================================================================== -->
+<div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+<aside class="drawer" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div class="drawer-top">
+    <span class="drawer-crumb" id="drawer-crumb">PROJECT</span>
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Close drawer">ESC &times;</button>
+  </div>
+  <div class="drawer-scroll" id="drawer-scroll">
+    <h3 class="drawer-title" id="drawer-title"></h3>
+    <p class="drawer-lead" id="drawer-lead"></p>
+    <div class="drawer-links" id="drawer-links"></div>
+    <div id="drawer-preview" style="margin-bottom:1.65rem;"></div>
+
+    <div class="drawer-block">
+      <h4>Overview</h4>
+      <p id="drawer-desc"></p>
+    </div>
+    <div class="drawer-block">
+      <h4>My Role &amp; Contribution</h4>
+      <p id="drawer-role"></p>
+    </div>
+    <div class="drawer-block">
+      <h4>Verified Technologies</h4>
+      <div class="chip-row" id="drawer-tech"></div>
+    </div>
+  </div>
+  <div class="drawer-bottom">
+    <button class="drawer-nav-btn" id="drawer-prev" type="button">&larr; Previous</button>
+    <button class="drawer-nav-btn" id="drawer-next" type="button">Next &rarr;</button>
+  </div>
+</aside>
+
+<!-- ========================================================================
+     FULL-SCREEN LIGHTBOX
+     ======================================================================== -->
+<div class="lightbox-backdrop" id="lightbox-backdrop" aria-hidden="true"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+  <div class="lightbox-card">
+    <div class="lightbox-media" id="lightbox-media"></div>
+    <div class="lightbox-foot">
+      <div>
+        <h4 id="lightbox-title"></h4>
+        <p id="lightbox-caption"></p>
+      </div>
+      <div class="lightbox-controls">
+        <button class="drawer-nav-btn" id="lb-prev" type="button">&larr;</button>
+        <button class="drawer-nav-btn" id="lb-next" type="button">&rarr;</button>
+        <button class="drawer-close" id="lb-close" type="button">ESC &times;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="status-dot" aria-hidden="true"></span>
+  <span id="toast-text">Copied</span>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="infinity-loader.js"></script>
+</body>
+</html>

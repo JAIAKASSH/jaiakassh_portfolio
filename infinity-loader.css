@@ -1,0 +1,115 @@
+/* ==========================================================================
+   INFINITY LOOP LOADER — Minimal continuous-dash SVG loader
+   Colors strictly match portfolio palette (#07101f navy, #38d9c0 teal, #eab377 amber)
+   ========================================================================== */
+
+html.inf-loading,
+html.inf-loading body {
+  overflow: hidden !important;
+}
+
+#infinity-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, #0d1d38 0%, #07101f 62%, #050c18 100%);
+  color: #38d9c0;
+  opacity: 1;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+  will-change: opacity;
+}
+
+[data-theme="light"] #infinity-loader {
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, #ffffff 0%, #eef2f9 65%, #e5ebf5 100%);
+  color: #0d9488;
+}
+
+#infinity-loader.inf-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.infinity-loop {
+  --duration: 2.2s;
+  width: clamp(92px, 12vw, 132px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(56, 217, 192, 0.28));
+}
+
+[data-theme="light"] .infinity-loop {
+  filter: drop-shadow(0 0 12px rgba(13, 148, 136, 0.18));
+}
+
+.infinity-track {
+  fill: none;
+  stroke: rgba(243, 241, 236, 0.12);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="light"] .infinity-track {
+  stroke: rgba(11, 22, 43, 0.1);
+}
+
+.infinity-dash {
+  fill: none;
+  stroke: url(#infinityGrad);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 68 232;
+  stroke-dashoffset: 0;
+  animation: infinityTravel var(--duration) linear infinite;
+}
+
+@keyframes infinityTravel {
+  to {
+    stroke-dashoffset: -300;
+  }
+}
+
+.infinity-label {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(243, 241, 236, 0.78);
+  opacity: 0;
+  transform: translateY(6px);
+  animation: infinityLabelIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+[data-theme="light"] .infinity-label {
+  color: rgba(11, 22, 43, 0.72);
+}
+
+@keyframes infinityLabelIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-dash {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    opacity: 0.85;
+  }
+  .infinity-label {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #infinity-loader {
+    transition: opacity 0.3s ease !important;
+  }
+}
